@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light & airy blue palette (eco-style layout, blue accents) */
+    --background: 210 40% 97%;            /* soft cream-blue */
+    --foreground: 222 75% 10%;            /* navy / near-black text */
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 60% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 60% 12%;
+
+    --primary: 215 85% 38%;               /* rich blue */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 50% 92%;             /* pale blue */
+    --secondary-foreground: 220 60% 18%;
+
+    --muted: 210 40% 94%;
+    --muted-foreground: 220 45% 25%;      /* readable navy-grey */
+
+    --accent: 200 90% 50%;                /* bright sky-blue accent */
+    --accent-foreground: 0 0% 100%;
+
+    /* Keep gold tokens (used widely) but reframe as soft blue highlight */
+    --gold: 210 90% 55%;
+    --gold-foreground: 0 0% 100%;
+    --gold-glow: 200 100% 70%;
+
+    --royal-deep: 220 70% 22%;
+    --royal: 215 85% 38%;
+    --royal-light: 210 80% 60%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 215 30% 85%;
+    --input: 215 30% 90%;
+    --ring: 215 85% 38%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-royal: linear-gradient(135deg, hsl(220 70% 22%) 0%, hsl(215 85% 38%) 50%, hsl(210 80% 60%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(210 90% 50%) 0%, hsl(200 100% 70%) 50%, hsl(210 90% 50%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(210 40% 97% / 0.4) 0%, hsl(210 40% 97% / 0.85) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100% / 0.95) 0%, hsl(210 40% 97% / 0.85) 100%);
+    --gradient-text-gold: linear-gradient(135deg, hsl(215 85% 38%), hsl(200 90% 50%), hsl(215 85% 45%));
+
+    /* Shadows */
+    --shadow-royal: 0 20px 60px -10px hsl(215 85% 38% / 0.25);
+    --shadow-gold: 0 0 40px hsl(200 90% 60% / 0.3);
+    --shadow-glow: 0 0 60px hsl(200 100% 70% / 0.35);
+    --shadow-elegant: 0 25px 80px -20px hsl(220 60% 30% / 0.18);
+
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --sidebar-background: 210 40% 97%;
+    --sidebar-foreground: 220 60% 12%;
+    --sidebar-primary: 215 85% 38%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 50% 92%;
+    --sidebar-accent-foreground: 220 60% 18%;
+    --sidebar-border: 215 30% 85%;
+    --sidebar-ring: 215 85% 38%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background-image:
+      radial-gradient(ellipse at top, hsl(210 80% 85% / 0.4), transparent 60%),
+      radial-gradient(ellipse at bottom, hsl(215 70% 88% / 0.4), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1,h2,h3,h4 { @apply font-display tracking-tight; }
+  ::selection { @apply bg-accent text-accent-foreground; }
+}
+
+@layer utilities {
+  .text-gold-gradient {
+    background: var(--gradient-text-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-royal-gradient { background: var(--gradient-royal); }
+  .bg-gold-gradient { background: var(--gradient-gold); }
+  .bg-hero-overlay { background: var(--gradient-hero); }
+  .bg-card-luxe { background: var(--gradient-card); }
+  .glass {
+    background: hsl(0 0% 100% / 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(215 85% 38% / 0.18);
+  }
+  .glass-strong {
+    background: hsl(0 0% 100% / 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid hsl(215 85% 38% / 0.25);
+  }
+  .shadow-royal { box-shadow: var(--shadow-royal); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .transition-smooth { transition: var(--transition-smooth); }
+  .transition-bounce { transition: var(--transition-bounce); }
+
+  .hover-lift {
+    @apply transition-smooth;
+  }
+  .hover-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-gold);
+  }
+  .hover-zoom { @apply overflow-hidden; }
+  .hover-zoom img { @apply transition-smooth; }
+  .hover-zoom:hover img { transform: scale(1.08); }
+
+  .gold-border {
+    position: relative;
+  }
+  .gold-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--gradient-gold);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* === Ambient animated background utilities === */
+  @keyframes ken-burns {
+    0%   { transform: scale(1) translate(0, 0); }
+    50%  { transform: scale(1.12) translate(-1%, -1%); }
+    100% { transform: scale(1) translate(0, 0); }
+  }
+  .animate-ken-burns { animation: ken-burns 18s ease-in-out infinite; }
+
+  @keyframes shimmer-sweep {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  .shimmer-overlay { position: relative; overflow: hidden; }
+  .shimmer-overlay::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(110deg, transparent 30%, hsl(45 100% 70% / 0.18) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: shimmer-sweep 3.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-14px) rotate(2deg); }
+  }
+  .animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+
+  @keyframes pulse-gold {
+    0%, 100% { box-shadow: 0 0 30px hsl(45 90% 55% / 0.35); }
+    50%      { box-shadow: 0 0 60px hsl(45 100% 70% / 0.7); }
+  }
+  .animate-pulse-gold { animation: pulse-gold 3s ease-in-out infinite; }
+
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+  .animate-spin-slow { animation: spin-slow 24s linear infinite; }
+
+  @keyframes drift {
+    0%   { transform: translate(0, 0); }
+    50%  { transform: translate(2%, -2%); }
+    100% { transform: translate(0, 0); }
+  }
+  .animate-drift { animation: drift 14s ease-in-out infinite; }
+}
